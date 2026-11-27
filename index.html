@@ -1,215 +1,100 @@
 <!DOCTYPE html>
 <html lang="ja">
-<!-- Head -->
 <head>
   <meta charset="UTF-8">
-  <title>Hobbuy Blog | 趣味と購入のブログ</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="中の人が買ったものを紹介したり，作ったものを紹介したりと自由気ままに書いているブログ，Hobbuy Blogのトップページ兼リダイレクトページです．">
-  <meta name="keywords" content="レビュー, ブログ, ガジェット, 評価, プログラム, 電卓, 関数電卓, 電気, 電子工作">
-  <!-- Change tags in "keywords" -->
+  <title>Hobbuy Blog | 趣味と購入のブログ</title>
+  <meta name="description" content="Hobbuy Blog（ホバーイ・ブログ）のポータルページです．個人ブログサイトや自作Webサービス，X（旧Twitter）への案内を掲載しています．">
+  <meta name="keywords" content="Hobbuy Blog, 趣味と購入のブログ, ポータル, Webサービス, 電子工作, ガジェット">
   <meta name="author" content="Hobbuy-Blog, bockring">
-  <style>
-    html {
-      scroll-padding-top: 100px;
-    }
-    body {
-      font-family: "Yu Gothic", "Meiryo", "MS PGothic", "Osaka", "Hiragino Kaku Gothic Pro", "sans-serif";
-      background: #fafafa;
-      color: #222;
-      margin: 2rem auto;
-      max-width: 700px;
-      padding: 1rem;
-      line-height: 1.7;
-      padding-top: 70px;
-    }
-    h1, h2, h3 {
-      font-weight: bold;
-      border-bottom: 1px solid #ddd;
-      padding-bottom: 0.3em;
-    }
-    #cookie-consent-overlay {
-      position: fixed;
-      top: 0; left: 0; width: 100vw; height: 100vh;
-      background: rgba(0,0,0,0.65);
-      z-index: 9999;
-      display: none;
-      align-items: center;
-      justify-content: center;
-    }
-    #cookie-consent-modal {
-      background: #fff;
-      color: #222;
-      padding: 2em 2em 1.5em 2em;
-      border-radius: 12px;
-      box-shadow: 0 4px 24px rgba(0,0,0,0.25);
-      text-align: left;
-      max-width: 90vw;
-      width: 350px;
-    }
-    a {
-      color: #0055a4;
-    }
-    cookie-consent-modal button {
-      margin-top: 1em;
-      padding: 0.7em 2em;
-      background: #4caf50;
-      color: #fff;
-      border: none;
-      border-radius: 5px;
-      font-size: 1em;
-      cursor: pointer;
-    }
-    #cookie-consent-modal button:hover {
-      background: #388e3c;
-    }
 
-    header {
-      background-color: #333;
-      color: #fff;
-      padding: 0.5em 0.25em;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      z-index: 1000;
-    }
-    .site-title {
-      color: #fff;
-      font-size: 1em;
-      letter-spacing: 0px;
-    }
-    .site-title a {
-      color: #fff;
-      text-decoration: none;
-      font-weight: 500;
-      transition: color 0.2s;
-    }
-    nav {
-      margin-left: 2em;
-    }
-    nav a {
-      color: #fff;
-      text-decoration: none;
-      margin: 0 1em;
-      font-weight: 500;
-      transition: color 0.2s;
-    }
-    nav a:hover {
-      color: rgba(0,0,0,0.25);
-    }
-  </style>
+  <!-- ファビコン & ホーム画面アイコン（/hobbuying/assets/img/ を共有参照） -->
+  <link rel="icon" type="image/png" sizes="32x32" href="./hobbuying/assets/img/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="./hobbuying/assets/img/icon-192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="./hobbuying/assets/img/icon-512.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./hobbuying/assets/img/apple-touch-icon.png">
+  <link rel="apple-touch-icon" sizes="167x167" href="./hobbuying/assets/img/apple-touch-icon-167.png">
+  <link rel="apple-touch-icon" sizes="152x152" href="./hobbuying/assets/img/apple-touch-icon-152.png">
+  <link rel="apple-touch-icon" sizes="120x120" href="./hobbuying/assets/img/apple-touch-icon-120.png">
+
+  <!-- OGP設定 -->
+  <meta property="og:site_name" content="Hobbuy Blog | 趣味と購入のブログ">
+  <meta property="og:title" content="Hobbuy Blog | 趣味と購入のブログ">
+  <meta property="og:description" content="Hobbuy Blog（ホバーイ・ブログ）のポータルページです．個人ブログサイトや自作Webサービス，X（旧Twitter）への案内を掲載しています．">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://hobbuy-blog.github.io/">
+  <meta property="og:image" content="https://hobbuy-blog.github.io/hobbuying/assets/img/ogp-default.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@bockringElec">
+
+  <!-- 共通CSS（/hobbuying/assets/css/style.css を共有） & ポータル専用JS -->
+  <link rel="stylesheet" href="./hobbuying/assets/css/style.css">
+  <script src="./assets/js/portal-common.js" defer></script>
 </head>
 
-<!-- Body -->
 <body>
-<header>
-    <div class="site-title"><b style="font-size: 1.5em;">Hobbuy Blog</b><br><b><small>趣味と購入のブログ</small></b></div>
-    <nav>
-      <a href="#top">ページトップ</a>
-      <a href="#list">サービス一覧</a>
-      <a href="#contact">お問い合わせ</a>
-    </nav>
-  </header>
-
-  <section id="top"><h2>Welcome to my blog</h2></section>
-  <p>
-    <ruby>Hobbuy Blog<rt>ホバーイ・ブログ</rt></ruby>をご覧いただきましてありがとうございます。<br>
-    本ページは他のサービスへのリダイレクトページとなっています。<br>
-    「サービス一覧」から閲覧したいものを選んでご覧ください。
-  </p>
-
-  <section id="list"><h2>サービス一覧</h2></section>
-  <ul>
-    <li><a href="https://hobbuy-blog.github.io/hobbuying/">Hobbuy Blog ブログサイト</a><br>ブログサイトのトップページです。<br>購入物のレビュー、そして工作の記録などを残しています。</li>
-    <li><a href="https://hobbuy-blog.github.io/voting/">オンライン投票サービス</a><br>オンラインかつアカウント不要で投票が行えるサービスです。</li>
-    <li><a href="https://hobbuy-blog.github.io/ios-font-downloader/"><br>iOS / iPadOSデバイスにお手持ちのフォントファイルを読み込むWebサービスです。まだ実験段階ですがお使いになれます．</li>
-    <li><a href="https://qiita.com/bockring">Qiita</a><br>発信力が高めのサービスとして利用しています。<br>ただContributionなどのシステムがあまり体には合わないため活動は少なめです。<br>僕には個人ブログのようにゆったりと書く方が向いているようです。</li>
-    <li><a href="https://twitter.com/bockringElec">X (旧Twitter)</a><br>気の向くままに思ったことを書いたり、たまに工作の記録を残していたりします。<br>あとはAppleアンチ活動をしています。</li>
-  </ul>
-
-  <section id="contact"><h2>お問い合わせフォーム</h2></section>
-  <p>
-    以下の項目を入力して[送信]を押してください。<br>
-    また返答が遅くなる場合がありますが、その点はご容赦ください。<br>
-    ※入力いただいた個人情報はお問い合わせに対する返答やこちらで対応する際の個人の識別のみに用います。
-  </p>
-  <hr>
-  <div align="center">
-    <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSd9H8_ZJ1-D3o6Qmxtp8WHpCrJbioOvQQGkg6mTBfRErOGWVQ/viewform?embedded=true" width="100%" height="721" frameborder="0" marginheight="0" marginwidth="0">読み込んでいます…</iframe>
-  </div>
-  
-  <div align="right">Powered by Google Form</div>
-  <footer>
-    <hr>
-    <small>Copyright 2025~ @hobbuy-blog</small>
-  </footer>
-
-  <!-- Cookie Consent Banner -->
-  <div id="cookie-consent-overlay">
-    <div id="cookie-consent-modal">
-      <h2>Web閲覧にあたって</h2>
+  <main id="top">
+    <section class="home-section">
+      <h2>Welcome to my blog</h2>
       <p>
-        このWebサイトはCookieと<br>
-        Google Analyticsを使用しています。<br><br>
-
-        閲覧を続行するには同意してください。<br>
-        この表示は90日後に再び現れます。
+        <ruby>Hobbuy Blog<rt>ホバーイ・ブログ</rt></ruby> をご覧いただきましてありがとうございます．<br>
+        本ページは他のサービスへのリダイレクトページとなっています．<br>
+        「サービス一覧」から閲覧したいものを選んでご覧ください．
       </p>
-      <button id="accept-cookies">同意する</button>
-    </div>
-  </div>
+    </section>
 
-  <script>
-    function setCookie(name, value, days) {
-      var expires = "";
-      if (days) {
-        var date = new Date();
-        date.setTime(date.getTime() + (days*24*60*60*1000));
-        expires = "; expires=" + date.toUTCString();
-      }
-      document.cookie = name + "=" + (value || "")  + expires + "; path=/";
-    }
-    function getCookie(name) {
-      var nameEQ = name + "=";
-      var ca = document.cookie.split(';');
-      for(var i=0;i < ca.length;i++) {
-        var c = ca[i];
-        while (c.charAt(0)==' ') c = c.substring(1,c.length);
-        if (c.indexOf(nameEQ) == 0) return c.substring(nameEQ.length,c.length);
-      }
-      return null;
-    }
-    function loadGoogleAnalytics() {
-      var id = 'G-G9KZ4SE6QC';
-      var gaScript = document.createElement('script');
-      gaScript.async = true;
-      gaScript.src = "https://www.googletagmanager.com/gtag/js?id=" + id;
-      document.head.appendChild(gaScript);
+    <section class="home-section" id="services">
+      <h2>サービス一覧</h2>
 
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      window.gtag = gtag;
-      gtag('js', new Date());
-      gtag('config', id);
-    }
-    document.addEventListener('DOMContentLoaded', function() {
-      var consent = getCookie('cookie_consent');
-      if(consent === 'accepted') {
-        loadGoogleAnalytics();
-      } else {
-        var overlay = document.getElementById('cookie-consent-overlay');
-        overlay.style.display = 'flex';
-        document.getElementById('accept-cookies').onclick = function() {
-          setCookie('cookie_consent', 'accepted', 90);
-          overlay.style.display = 'none';
-          loadGoogleAnalytics();
-        }
-      }
-    });
-  </script>
+      <div class="service-list">
+        <div class="info-box">
+          <h3><a href="./hobbuying/index.html">Hobbuy Blog ブログサイト</a></h3>
+          <p>
+            ブログサイトのトップページです．<br>
+            購入物のレビュー，そして工作の記録などを残しています．
+          </p>
+        </div>
+
+        <div class="info-box">
+          <!-- ※元index.htmlのフォントサービスURLに差し替えてください -->
+          <h3><a href="https://hobbuy-blog.github.io/ios-font-downloader/">フォント読み込みWebサービス</a></h3>
+          <p>
+            iOS / iPadOSデバイスにお手持ちのフォントファイルを読み込むWebサービスです．まだ実験段階ですがお使いになれます．
+          </p>
+        </div>
+
+        <div class="info-box">
+          <h3><a href="https://qiita.com/bockring" target="_blank" rel="noopener noreferrer">Qiita</a></h3>
+          <p>
+            発信力が高めのサービスとして利用していました．<br>
+            <del></del>ただContributionなどのシステムがあまり体には合わないため活動は少なめです．</del><br>
+            ほぼほぼ活動していません．<br>
+            僕には個人ブログのようにゆったりと書く方が向いているようです．
+          </p>
+        </div>
+
+        <div class="info-box">
+          <h3><a href="https://twitter.com/bockringElec" target="_blank" rel="noopener noreferrer">X (旧Twitter)</a></h3>
+          <p>
+            気の向くままに思ったことを書いたり，たまに工作の記録を残していたりしました．<br>
+            気付いたら乗っ取られていたので動いてません，持っているアカウントも非公開アカウント(通称「鍵垢」)なので掲載しません．
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="home-section" id="contact">
+      <h2>お問い合わせフォーム</h2>
+      <p>
+        以下の項目を入力して[送信]を押してください．<br>
+        また返答が遅くなる場合がありますが、その点はご容赦ください．<br>
+        ※入力いただいた個人情報はお問い合わせに対する返答やこちらで対応する際の個人の識別のみに用います．
+      </p>
+
+      <div class="contact-form-wrapper">
+        <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSd9H8_ZJ1-D3o6Qmxtp8WHpCrJbioOvQQGkg6mTBfRErOGWVQ/viewform?embedded=true" width="100%" height="640" frameborder="0" marginheight="0" marginwidth="0" title="お問い合わせフォーム">読み込んでいます…</iframe>
+      </div>
+    </section>
+  </main>
 </body>
 </html>
