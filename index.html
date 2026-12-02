@@ -271,8 +271,6 @@
             type="text"
             id="contact-name"
             name="entry.1422848449"
-            inputmode="text"
-            lang="ja"
             required
             autocomplete="name"
             placeholder="例：山田 太郎 / ハンドルネーム"
@@ -287,10 +285,6 @@
             type="email"
             id="contact-email"
             name="entry.1133986398"
-            inputmode="email"
-            autocapitalize="off"
-            autocorrect="off"
-            spellcheck="false"
             required
             autocomplete="email"
             placeholder="example@example.com"
@@ -306,16 +300,13 @@
             id="contact-body"
             name="entry.856908103"
             rows="6"
-            inputmode="text"
-            lang="ja"
-            autocapitalize="sentences"
             required
             placeholder="お問い合わせ内容をご記入ください（入力内容はブラウザに自動保存されます）．"
           ></textarea>
         </div>
 
-        <!-- ボット除け（ハニーポット：人間には見えないダミー項目） -->
-        <div class="contact-hp" aria-hidden="true">
+        <!-- ボット除け（ハニーポット：iOSキーボード干渉防止のためdisplay:none） -->
+        <div class="contact-hp" aria-hidden="true" style="display: none;">
           <label for="contact-website">Website</label>
           <input type="text" id="contact-website" name="website_url" tabindex="-1" autocomplete="off">
         </div>
