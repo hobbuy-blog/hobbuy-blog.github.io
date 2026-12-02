@@ -1,0 +1,43 @@
+name: Update Portal Sitemap
+
+on:
+  push:
+    branches:
+      - main
+      - master
+    paths:
+      - "index.html"
+      - "**/*.html"
+      - "scripts/build_portal_sitemap.py"
+      - ".github/workflows/update-portal-sitemap.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-sitemap:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Build sitemap-portal.xml
+        run: python3 scripts/build_portal_sitemap.py
+
+      - name: Commit and push sitemap
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add sitemap-portal.xml
+          if git diff --staged --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "chore: update sitemap-portal.xml [skip ci]"
+            git push
+          fi
